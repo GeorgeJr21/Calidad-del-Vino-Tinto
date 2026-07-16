@@ -1,0 +1,715 @@
+{
+  "datasets": [
+    {
+      "name": "bba10593",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        ""
+      ]
+    },
+    {
+      "name": "33f7b9e6",
+      "displayName": "wine_quality_clean",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.default.wine_quality_clean",
+        "dimensions": [
+          {
+            "name": "fixed_acidity",
+            "expr": "source.fixed_acidity",
+            "displayName": "Fixed Acidity"
+          },
+          {
+            "name": "volatile_acidity",
+            "expr": "source.volatile_acidity",
+            "displayName": "Volatile Acidity"
+          },
+          {
+            "name": "citric_acid",
+            "expr": "source.citric_acid",
+            "displayName": "Citric Acid"
+          },
+          {
+            "name": "residual_sugar",
+            "expr": "source.residual_sugar",
+            "displayName": "Residual Sugar"
+          },
+          {
+            "name": "chlorides",
+            "expr": "source.chlorides",
+            "displayName": "Chlorides"
+          },
+          {
+            "name": "free_sulfur_dioxide",
+            "expr": "source.free_sulfur_dioxide",
+            "displayName": "Free Sulfur Dioxide"
+          },
+          {
+            "name": "total_sulfur_dioxide",
+            "expr": "source.total_sulfur_dioxide",
+            "displayName": "Total Sulfur Dioxide"
+          },
+          {
+            "name": "density",
+            "expr": "source.density",
+            "displayName": "Density"
+          },
+          {
+            "name": "pH",
+            "expr": "source.pH",
+            "displayName": "P H"
+          },
+          {
+            "name": "sulphates",
+            "expr": "source.sulphates",
+            "displayName": "Sulphates"
+          },
+          {
+            "name": "alcohol",
+            "expr": "source.alcohol",
+            "displayName": "Alcohol"
+          },
+          {
+            "name": "quality",
+            "expr": "source.quality",
+            "displayName": "Quality"
+          },
+          {
+            "name": "_rescued_data",
+            "expr": "source._rescued_data",
+            "displayName": "Rescued Data"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rf_importance",
+      "displayName": "Random Forest Feature Importance",
+      "queryLines": [
+        "SELECT\n",
+        "  'Alcohol' as variable_name,\n",
+        "  0.142 as importance\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Sulfatos',\n",
+        "  0.118\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Acidez volátil',\n",
+        "  0.112\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'SO₂ total',\n",
+        "  0.095\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Acidez fija',\n",
+        "  0.089\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Cloruros',\n",
+        "  0.087\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Densidad',\n",
+        "  0.083\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'SO₂ libre',\n",
+        "  0.078\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'pH',\n",
+        "  0.074\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Azúcar residual',\n",
+        "  0.068\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Ácido cítrico',\n",
+        "  0.054"
+      ]
+    },
+    {
+      "name": "resumen_calidad",
+      "displayName": "Resumen por calidad",
+      "queryLines": [
+        "SELECT\n",
+        "  quality AS Calidad,\n",
+        "  COUNT(*) AS Cantidad,\n",
+        "  ROUND(AVG(alcohol), 2) AS Alcohol,\n",
+        "  ROUND(AVG(`fixed_acidity`), 2) AS `Acidez fija`,\n",
+        "  ROUND(AVG(pH), 2) AS pH\n",
+        "FROM\n",
+        "  wine_quality_clean\n",
+        "GROUP BY\n",
+        "  quality\n",
+        "ORDER BY\n",
+        "  quality ASC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "f5947d2d",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "f010221b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "33f7b9e6",
+                  "fields": [
+                    {
+                      "name": "quality",
+                      "expression": "`quality`"
+                    },
+                    {
+                      "name": "measure(count)",
+                      "expression": "MEASURE(`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "DISTRIBUCIÓN DE VINOS POR CALIDAD",
+                "showTitle": true,
+                "showDescription": false
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quality",
+                  "displayName": "Calidad",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(count)",
+                  "displayName": "Cantidad de registros",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "0889ab69",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rf_importance",
+                  "fields": [
+                    {
+                      "name": "importance",
+                      "expression": "`importance`"
+                    },
+                    {
+                      "name": "variable_name",
+                      "expression": "`variable_name`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "title": "Importancia de variables en Random Forest",
+                "showTitle": true
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "importance",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 3
+                    }
+                  },
+                  "axis": {
+                    "hideGrid": false
+                  },
+                  "displayName": "Importancia relativa",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "variable_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "importance",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 3
+                      }
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "c0781ed4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "33f7b9e6",
+                  "fields": [
+                    {
+                      "name": "avg(alcohol)",
+                      "expression": "AVG(`alcohol`)"
+                    },
+                    {
+                      "name": "quality",
+                      "expression": "`quality`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Alcohol promedio según la calidad",
+                "showTitle": true
+              },
+              "mark": {
+                "marker": {
+                  "shape": "circle"
+                }
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "quality",
+                  "displayName": "Calidad",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(alcohol)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "axis": {
+                    "hideGrid": false
+                  },
+                  "displayName": "Alcohol promedio (% vol.)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "avg(alcohol)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "24118b1c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "33f7b9e6",
+                  "fields": [
+                    {
+                      "name": "quality",
+                      "expression": "`quality`"
+                    },
+                    {
+                      "name": "avg(volatile_acidity)",
+                      "expression": "AVG(`volatile_acidity`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "title": "Average Volatile Acidity by Quality",
+                "showTitle": true
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quality",
+                  "displayName": "Wine Quality Rating",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(volatile_acidity)",
+                  "displayName": "Average Volatile Acidity",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_resumen",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "resumen_calidad",
+                  "fields": [
+                    {
+                      "name": "Calidad",
+                      "expression": "`Calidad`"
+                    },
+                    {
+                      "name": "Cantidad",
+                      "expression": "`Cantidad`"
+                    },
+                    {
+                      "name": "Alcohol",
+                      "expression": "`Alcohol`"
+                    },
+                    {
+                      "name": "Acidez fija",
+                      "expression": "`Acidez fija`"
+                    },
+                    {
+                      "name": "pH",
+                      "expression": "`pH`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Calidad`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Tabla resumen utilizada en el dashboard",
+                "showTitle": true
+              },
+              "displayRowNumbers": false,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Calidad",
+                    "contentAlignment": "center",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 0
+                      }
+                    },
+                    "headerStyle": {
+                      "bold": true
+                    },
+                    "displayName": "Calidad"
+                  },
+                  {
+                    "fieldName": "Cantidad",
+                    "contentAlignment": "center",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 0
+                      }
+                    },
+                    "headerStyle": {
+                      "bold": true
+                    },
+                    "displayName": "Cantidad"
+                  },
+                  {
+                    "fieldName": "Alcohol",
+                    "contentAlignment": "center",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    },
+                    "headerStyle": {
+                      "bold": true
+                    },
+                    "displayName": "Alcohol"
+                  },
+                  {
+                    "fieldName": "Acidez fija",
+                    "contentAlignment": "center",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    },
+                    "headerStyle": {
+                      "bold": true
+                    },
+                    "displayName": "Acidez fija"
+                  },
+                  {
+                    "fieldName": "pH",
+                    "contentAlignment": "center",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    },
+                    "headerStyle": {
+                      "bold": true
+                    },
+                    "displayName": "pH"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "fuente_tabla",
+            "multilineTextboxSpec": {
+              "lines": [
+                "*Fuente: tabla wine_quality_clean después de eliminar registros duplicados.*"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 33,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#E2E2E2",
+        "dark": "#111416"
+      },
+      "widgetBackgroundColor": {
+        "light": "#EAF1F6",
+        "dark": "#0D1013"
+      },
+      "widgetBorderColor": {
+        "light": "#DEE5EB",
+        "dark": "#282E34"
+      },
+      "fontColor": {
+        "light": "#543F10",
+        "dark": "#F1D8A2"
+      },
+      "selectionColor": {
+        "light": "#3A95B7",
+        "dark": "#64A5BC"
+      },
+      "visualizationColors": [
+        "#40777C",
+        "#D07D70",
+        "#93B2BD",
+        "#E0C085",
+        "#CADBD4",
+        "#EFE7DE",
+        "#4B2C17"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "Montserrat",
+      "widgetPadding": 16,
+      "widgetMargin": 8,
+      "widgetCornerRadius": 16,
+      "widgetShadow": 0,
+      "continuousGradient": {
+        "lightMode": {
+          "fromCategoricalIndex": 0
+        },
+        "darkMode": {
+          "fromCategoricalIndex": 0
+        }
+      },
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Montserrat",
+          "fontColor": {
+            "light": "#543F10",
+            "dark": "#F1D8A2"
+          },
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "widgetTitle": {
+          "fontSize": 14,
+          "fontWeight": 500
+        },
+        "widgetDescription": {
+          "fontSize": 12,
+          "fontWeight": 400
+        },
+        "fieldTitle": {
+          "textCase": "TEXT_CASE_UPPERCASE",
+          "fontColor": {
+            "light": "#655228",
+            "dark": "#D9C292"
+          },
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "fieldValue": {
+          "fontColor": {
+            "light": "#655228",
+            "dark": "#D9C292"
+          },
+          "fontSize": 11,
+          "fontWeight": 400
+        }
+      },
+      "gridLineColor": {
+        "light": "#CFD1CD",
+        "dark": "#36342C"
+      },
+      "axisLineColor": {
+        "light": "#BDB7AA",
+        "dark": "#4D483B"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
